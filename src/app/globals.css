@@ -1,26 +1,487 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: #f3f0e7;
+  --color-card: #fcfbf7;
+  --color-linen: #eae5d8;
+  --color-ink: #1a2017;
+  --color-muted: #50584c;
+  --color-subtle: #666e60;
+  --color-rule: #d4cec0;
+  --color-rule-strong: #b4ac9a;
+  --color-forest: #244f36;
+  --color-forest-hover: #193a27;
+  --color-forest-soft: #e5eee8;
+  --color-ochre: #a45610;
+  --color-ochre-soft: #f6ede0;
+  --color-brick: #9a2c22;
+  --color-brick-soft: #f8e8e6;
+
+  --font-serif: var(--font-newsreader), "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: var(--font-dm-sans), "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: #f3f0e7;
+  color: #1a2017;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f3f0e7;
+  color: #1a2017;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Slightly more generous line-height for Devanagari vowel marks */
+html[data-lang="hi"] body {
+  line-height: 1.65;
+}
+
+html[data-lang="hi"] h1,
+html[data-lang="hi"] h2,
+html[data-lang="hi"] h3 {
+  line-height: 1.32;
+}
+
+:focus-visible {
+  outline: 2px solid #244f36;
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: #244f36;
+  color: #fcfbf7;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Purposeful agricultural & UI motion ───────────────────────── */
+@keyframes kv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kv-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes kv-check-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  65% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes kv-radar {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.95;
+  }
+  75% {
+    transform: scale(2.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.45);
+    opacity: 0;
+  }
+}
+
+@keyframes kv-rain-fall {
+  from {
+    transform: translate3d(0, -110%, 0) rotate(12deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  to {
+    transform: translate3d(-18px, 140%, 0) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kv-mist-drift {
+  0%,
+  100% {
+    transform: translateX(-4%);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateX(4%);
+    opacity: 0.48;
+  }
+}
+
+@keyframes kv-heat-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes kv-sun-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kv-bar-grow {
+  from {
+    transform: scaleY(0.08);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes kv-kenburns {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-rise {
+  animation: kv-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-1 {
+  animation-delay: 40ms;
+}
+
+.stagger-2 {
+  animation-delay: 90ms;
+}
+
+.stagger-3 {
+  animation-delay: 140ms;
+}
+
+.stagger-4 {
+  animation-delay: 190ms;
+}
+
+.animate-sway {
+  transform-origin: bottom left;
+  animation: kv-sway 5.5s ease-in-out infinite;
+}
+
+.animate-check-pop {
+  animation: kv-check-pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-radar {
+  animation: kv-radar 1.9s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+
+.animate-kenburns {
+  animation: kv-kenburns 22s ease-in-out infinite;
+}
+
+.animate-sun-spin {
+  animation: kv-sun-spin 26s linear infinite;
+}
+
+.animate-mist-drift {
+  animation: kv-mist-drift 9s ease-in-out infinite;
+}
+
+.animate-heat-pulse {
+  animation: kv-heat-pulse 4.5s ease-in-out infinite;
+}
+
+.animate-bar-grow {
+  transform-origin: bottom;
+  transform-box: fill-box;
+  animation: kv-bar-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kv-rain-drop {
+  position: absolute;
+  top: 0;
+  width: 1.5px;
+  height: 26px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(218, 240, 232, 0.8)
+  );
+  animation-name: kv-rain-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Smooth collapsible panels */
+.kv-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+  opacity: 0;
+}
+
+.kv-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.kv-collapse > div {
+  overflow: hidden;
+}
+
+@keyframes kv-page-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 1% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes kv-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes kv-ripple {
+  0% {
+    transform: translateX(-8px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateX(8px);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translateX(-8px);
+    opacity: 0.25;
+  }
+}
+
+@keyframes kv-dew-glint {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.92);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1.18);
+  }
+  60% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+}
+
+@keyframes kv-boll-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes kv-stalk-wave {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(2.8deg);
+  }
+}
+
+.animate-page-in {
+  animation: kv-page-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-draw-x {
+  transform-origin: left;
+  animation: kv-draw-x 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ripple {
+  animation: kv-ripple 4.8s ease-in-out infinite;
+}
+
+.animate-ripple-delay {
+  animation: kv-ripple 5.4s ease-in-out 1.4s infinite;
+}
+
+.animate-dew-glint {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: kv-dew-glint 4.2s ease-in-out infinite;
+}
+
+.animate-boll-breathe {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: kv-boll-breathe 5.8s ease-in-out infinite;
+}
+
+.animate-stalk-1 {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: kv-stalk-wave 4.6s ease-in-out 0s infinite;
+}
+
+.animate-stalk-2 {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: kv-stalk-wave 4.6s ease-in-out 0.45s infinite;
+}
+
+.animate-stalk-3 {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: kv-stalk-wave 4.6s ease-in-out 0.9s infinite;
+}
+
+@keyframes kv-marquee {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes kv-scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+.kv-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: kv-marquee 38s linear infinite;
+}
+
+.kv-marquee-wrap:hover .kv-marquee-track {
+  animation-play-state: paused;
+}
+
+.animate-scroll-cue {
+  animation: kv-scroll-cue 2.2s ease-in-out infinite;
+}
+
+.kv-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kv-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kv-reveal-left {
+  opacity: 0;
+  transform: translateX(-18px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kv-reveal-left[data-visible="true"] {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Respect accessibility reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-sway,
+  .animate-check-pop,
+  .animate-radar,
+  .animate-kenburns,
+  .animate-sun-spin,
+  .animate-mist-drift,
+  .animate-heat-pulse,
+  .animate-bar-grow,
+  .animate-page-in,
+  .animate-draw-x,
+  .animate-ripple,
+  .animate-ripple-delay,
+  .animate-dew-glint,
+  .animate-boll-breathe,
+  .animate-stalk-1,
+  .animate-stalk-2,
+  .animate-stalk-3,
+  .animate-scroll-cue,
+  .kv-marquee-track,
+  .kv-rain-drop {
+    animation: none !important;
+  }
+  .kv-reveal,
+  .kv-reveal-left {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .kv-collapse {
+    transition: none !important;
+  }
 }
