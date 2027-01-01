@@ -151,8 +151,8 @@ export const UI_COPY = {
       hi: "यह केवल मार्गदर्शन सहायता है | उपज, भाव और देखभाल संबंधी जानकारी अनुमानित है। किसी भी बड़े या रासायनिक निर्णय से पहले स्थानीय कृषि विज्ञान केंद्र (KVK) या कृषि अधिकारी से सलाह लें।",
     },
     weatherCredit: {
-      en: "Forecasts powered by Open-Meteo (free, no key required).",
-      hi: "मौसम पूर्वानुमान: Open-Meteo (निःशुल्क, बिना API कुंजी)।",
+      en: "Built for Technovation 2027 · Team Agripulse, Career Point University, Kota",
+      hi: "Technovation 2027 · टीम Agripulse, करियर पॉइंट यूनिवर्सिटी, कोटा",
     },
   },
 } satisfies Record<string, unknown>;
